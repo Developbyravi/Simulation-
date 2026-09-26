@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIH26172 - Low Latency & Efficient Voice Activator for Edge Devices | Interactive Simulation</title>
+    <meta name="description" content="SIH 2026 Interactive Prototype & Technical Simulation for Edge-first keyword spotting with triggered audio streaming and remote ASR. Project by Team The Engineers.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <span class="badge-sih">SIH26172</span>
+                <span class="brand-title">HEY ISRO <span class="accent-text">VOICE ACTIVATOR</span></span>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#hero">Overview</a>
+                <a href="#simulation-workspace">Interactive Simulation</a>
+                <a href="#manual-demo-section">Manual Demo</a>
+                <a href="#edge-vs-cloud">Why Edge-First?</a>
+                <a href="#architecture">Architecture</a>
+                <a href="#pipeline-breakdown">Signal Pipeline</a>
+            </nav>
+
+            <div class="nav-actions">
+                <span class="team-tag"><span class="team-icon">⚡</span> Team: The Engineers</span>
+                <button class="btn btn-outline btn-sm" id="nav-sim-btn">▶ Launch Sim</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="hero-glow hero-glow-1"></div>
+            <div class="hero-glow hero-glow-2"></div>
+            <div class="container hero-container">
+                <div class="hero-header-meta">
+                    <span class="hero-tag">SIH PROBLEM STATEMENT SIH26172</span>
+                    <div class="hero-status-pill">
+                        <span class="status-dot pulsing" id="global-status-dot"></span>
+                        <span id="global-status-text">SIMULATION READY</span>
+                    </div>
+                </div>
+
+                <h1 class="hero-title">
+                    LOW LATENCY AND EFFICIENT<br>
+                    <span class="gradient-text">VOICE ACTIVATOR FOR EDGE DEVICES</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    Edge-first keyword spotting with triggered audio streaming and remote ASR
+                </p>
+
+                <div class="hero-team-badge">
+                    <span>PROPOSED ARCHITECTURE PROTOTYPE</span>
+                    <span class="divider">•</span>
+                    <span>TEAM: THE ENGINEERS</span>
+                </div>
+
+                <div class="hero-cta-group">
+                    <button class="btn btn-primary btn-lg" id="start-simulation-btn">
+                        <span class="play-icon">▶</span> START SIMULATION
+                    </button>
+                    <button class="btn btn-secondary btn-lg" id="view-architecture-btn">
+                        VIEW ARCHITECTURE
+                    </button>
+                    <button class="btn btn-dark btn-lg" id="jump-manual-btn">
+                        ⚙️ MANUAL DEMO MODE
+                    </button>
+                </div>
+
+                <!-- Quick Key Feature Pills -->
+                <div class="hero-highlights">
+                    <div class="highlight-item">
+                        <span class="hl-icon">🎙️</span>
+                        <div>
+                            <strong>Local Edge Processing</strong>
+                            <small>Continuous 16kHz audio capture & low-power VAD</small>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="hl-icon">🧠</span>
+                        <div>
+                            <strong>INT8 Quantized DS-CNN</strong>
+                            <small>TFLite Micro local wake-word inference on ESP32-S3</small>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="hl-icon">🌐</span>
+                        <div>
+                            <strong>Triggered Transmission</strong>
+                            <small>WebSocket streams audio ONLY after wake detection</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAIN INTERACTIVE SIMULATION SECTION -->
+        <section class="simulation-section" id="simulation-workspace">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">TECHNICAL PROTOTYPE INTERFACE</span>
+                    <h2 class="section-title">End-to-End System Simulation</h2>
+                    <p class="section-desc">
+                        Observe raw microphonic input transition from local ultra-low-power edge feature extraction into selective network activation and remote ASR transcription.
+                    </p>
+                </div>
+
+                <!-- Simulation Control Panel Bar -->
+                <div class="sim-control-bar">
+                    <div class="sim-controls">
+                        <button class="btn btn-primary" id="sim-play-pause-btn">
+                            <span id="play-icon">▶</span> <span id="play-text">Auto Run</span>
+                        </button>
+                        <button class="btn btn-secondary" id="sim-step-btn">
+                            <span>⏭</span> Step Next
+                        </button>
+                        <button class="btn btn-danger" id="sim-reset-btn">
+                            <span>🔄</span> Reset
+                        </button>
+                    </div>
+
+                    <div class="sim-mode-toggle">
+                        <span class="toggle-label">Mode:</span>
+                        <div class="segmented-control">
+                            <button class="segment active" id="mode-auto-btn">Automated Flow</button>
+                            <button class="segment" id="mode-manual-btn">Manual Control</button>
+                        </div>
+                    </div>
+
+                    <div class="sim-speed-selector">
+                        <label for="speed-select">Speed:</label>
+                        <select id="speed-select" class="form-select">
+                            <option value="1.5">1.5x Fast</option>
+                            <option value="1" selected>1.0x Normal</option>
+                            <option value="0.5">0.5x Slow</option>
+                        </select>
+                    </div>
+
+                    <div class="sim-phase-indicator">
+                        <span class="phase-label">CURRENT STAGE:</span>
+                        <span class="phase-value" id="current-phase-display">IDLE - LOCAL LISTENING</span>
+                    </div>
+                </div>
+
+                <!-- Network Link Status Banner (The Core Concept Highlight) -->
+                <div class="network-gate-banner" id="network-gate-banner">
+                    <div class="gate-status-left">
+                        <span class="gate-icon" id="gate-icon">🔒</span>
+                        <div>
+                            <div class="gate-title" id="gate-title">NETWORK GATEWAY: DISCONNECTED (OFF)</div>
+                            <div class="gate-subtitle" id="gate-subtitle">Zero data sent over network during continuous background local listening.</div>
+                        </div>
+                    </div>
+                    <div class="gate-status-right">
+                        <span class="gate-badge" id="gate-badge">LOCAL ONLY MODE</span>
+                    </div>
+                </div>
+
+                <!-- Central System Architecture Diagram & Visualizers -->
+                <div class="sim-main-grid">
+                    <!-- Left/Top: Connected Pipeline Nodes Container -->
+                    <div class="pipeline-container-card">
+                        <div class="card-header">
+                            <h3><span class="icon">⚡</span> HARDWARE & SOFTWARE PIPELINE MAP</h3>
+                            <span class="live-indicator">LIVE SIMULATION CANVAS</span>
+                        </div>
+
+                        <div class="nodes-flow-wrapper" id="nodes-flow-wrapper">
+                            <!-- SVG overlay for dynamic animated data connection wires -->
+                            <svg class="svg-wires-layer" id="svg-wires-layer">
+                                <path id="wire-1" class="wire-path" />
+                                <path id="wire-2" class="wire-path" />
+                                <path id="wire-3" class="wire-path" />
+                                <path id="wire-4" class="wire-path" />
+                                <path id="wire-5" class="wire-path" />
+                                <path id="wire-6" class="wire-path wire-network" />
+                                <path id="wire-7" class="wire-path wire-network" />
+                                <path id="wire-8" class="wire-path wire-network" />
+                            </svg>
+
+                            <!-- Node Items -->
+                            <div class="pipeline-grid">
+                                <!-- Block 1: Microphone -->
+                                <div class="node-card" id="node-mic" data-node="mic">
+                                    <div class="node-header">
+                                        <span class="node-icon">🎙️</span>
+                                        <span class="node-tag">HARDWARE</span>
+                                    </div>
+                                    <div class="node-title">INMP441</div>
+                                    <div class="node-sub">I2S Digital Microphone</div>
+                                    <div class="node-status-text" id="status-mic">Audio Capture Active</div>
+                                    <div class="node-visual-box">
+                                        <canvas id="waveform-canvas" width="160" height="40"></canvas>
+                                    </div>
+                                </div>
+
+                                <!-- Connection 1 Arrow -->
+                                <div class="flow-arrow"><span class="arrow-text">I2S PCM</span> →</div>
+
+                                <!-- Block 2: ESP32-S3 Edge MCU -->
+                                <div class="node-card" id="node-esp" data-node="esp">
+                                    <div class="node-header">
+                                        <span class="node-icon">🔲</span>
+                                        <span class="node-tag">EDGE MCU</span>
+                                    </div>
+                                    <div class="node-title">ESP32-S3</div>
+                                    <div class="node-sub">Xtensa Dual-Core 240MHz</div>
+                                    <div class="node-status-text" id="status-esp">Buffering Frames</div>
+                                    <div class="node-visual-box text-center">
+                                        <span class="mini-chip">DMA Ring Buffer</span>
+                                    </div>
+                                </div>
+
+                                <!-- Connection 2 Arrow -->
+                                <div class="flow-arrow"><span class="arrow-text">Frames</span> →</div>
+
+                                <!-- Block 3: VAD -->
+                                <div class="node-card" id="node-vad" data-node="vad">
+                                    <div class="node-header">
+                                        <span class="node-icon">📈</span>
+                                        <span class="node-tag">LOCAL DSP</span>
+                                    </div>
+                                    <div class="node-title">VAD</div>
+                                    <div class="node-sub">Voice Activity Detector</div>
+                                    <div class="node-status-text" id="status-vad">Listening...</div>
+                                    <div class="node-visual-box">
+                                        <div class="vad-meter">
+                                            <div class="vad-level" id="vad-level-bar"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Connection 3 Arrow -->
+                                <div class="flow-arrow"><span class="arrow-text">Speech Window</span> →</div>
+
+                                <!-- Block 4: MFCC / Log-Mel -->
+                                <div class="node-card" id="node-mfcc" data-node="mfcc">
+                                    <div class="node-header">
+                                        <span class="node-icon">📊</span>
+                                        <span class="node-tag">FEATURE EXTRACTOR</span>
+                                    </div>
+                                    <div class="node-title">MFCC / LOG-MEL</div>
+                                    <div class="node-sub">512-Pt FFT / Mel Filterbank</div>
+                                    <div class="node-status-text" id="status-mfcc">Standby</div>
+                                    <div class="node-visual-box">
+                                        <canvas id="spectrogram-canvas" width="160" height="40"></canvas>
+                                    </div>
+                                </div>
+
+                                <!-- Connection 4 Arrow -->
+                                <div class="flow-arrow"><span class="arrow-text">Feature Matrix</span> →</div>
+
+                                <!-- Block 5: INT8 DS-CNN -->
+                                <div class="node-card" id="node-nn" data-node="nn">
+                                    <div class="node-header">
+                                        <span class="node-icon">🧠</span>
+                                        <span class="node-tag">EDGE AI MODEL</span>
+                                    </div>
+                                    <div class="node-title">INT8 DS-CNN</div>
+                                    <div class="node-sub">TensorFlow Lite Micro</div>
+                                    <div class="node-status-text" id="status-nn">Inference Ready</div>
+                                    <div class="node-visual-box">
+                                        <canvas id="nn-canvas" width="160" height="40"></canvas>
+                                    </div>
+                                </div>
+
+                                <!-- Connection 5 Arrow -->
+                                <div class="flow-arrow"><span class="arrow-text">Score</span> →</div>
+
+                                <!-- Block 6: WAKE WORD? -->
+                                <div class="node-card node-decision" id="node-wake" data-node="wake">
+                                    <div class="node-header">
+                                        <span class="node-icon">⚡</span>
+                                        <span class="node-tag">DECISION GATE</span>
+                                    </div>
+                                    <div class="node-title">WAKE WORD?</div>
+                                    <div class="node-sub">Evaluating Confidence</div>
+                                    <div class="node-status-text" id="status-wake">Threshold Check</div>
+                                    <div class="node-visual-box">
+                                        <div class="decision-badge" id="wake-decision-badge">PENDING</div>
+                                    </div>
+                                </div>
+
+                                <!-- CRITICAL TRANSITION CONNECTOR -->
+                                <div class="flow-arrow flow-arrow-network" id="network-arrow">
+                                    <span class="arrow-text">TRIGGER SIGNAL</span> →
+                                </div>
+
+                                <!-- Block 7: TRIGGERED AUDIO -->
+                                <div class="node-card node-network-group" id="node-trigger" data-node="trigger">
+                                    <div class="node-header">
+                                        <span class="node-icon">📦</span>
+                                        <span class="node-tag">AUDIO BUFFER</span>
+                                    </div>
+                                    <div class="node-title">TRIGGERED AUDIO</div>
+                                    <div class="node-sub">Pre & Post Wake Frame Buffer</div>
+                                    <div class="node-status-text" id="status-trigger">Gated / Off</div>
+                                    <div class="node-visual-box">
+                                        <div class="buffer-bar">
+                                            <div class="buffer-progress" id="buffer-progress-bar"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Connection 7 Arrow -->
+                                <div class="flow-arrow flow-arrow-network"><span class="arrow-text">PCM Stream</span> →</div>
+
+                                <!-- Block 8: WEBSOCKET -->
+                                <div class="node-card node-network-group" id="node-ws" data-node="ws">
+                                    <div class="node-header">
+                                        <span class="node-icon">🔌</span>
+                                        <span class="node-tag">TRANSPORT</span>
+                                    </div>
+                                    <div class="node-title">WEBSOCKET</div>
+                                    <div class="node-sub">Full-Duplex Secure Channel</div>
+                                    <div class="node-status-text" id="status-ws">Standby (Closed)</div>
+                                    <div class="node-visual-box text-center">
+                                        <span class="ws-pill" id="ws-pill-status">GATE CLOSED</span>
+                                    </div>
+                                </div>
+
+                                <!-- Connection 8 Arrow -->
+                                <div class="flow-arrow flow-arrow-network"><span class="arrow-text">Network Packets</span> →</div>
+
+                                <!-- Block 9: REMOTE ASR -->
+                                <div class="node-card node-cloud-group" id="node-asr" data-node="asr">
+                                    <div class="node-header">
+                                        <span class="node-icon">☁️</span>
+                                        <span class="node-tag">REMOTE ENGINE</span>
+                                    </div>
+                                    <div class="node-title">REMOTE ASR</div>
+                                    <div class="node-sub">Cloud / Server Speech Model</div>
+                                    <div class="node-status-text" id="status-asr">Standby</div>
+                                    <div class="node-visual-box text-center">
+                                        <span class="cloud-pulse" id="cloud-pulse-icon">☁️</span>
+                                    </div>
+                                </div>
+
+                                <!-- Connection 9 Arrow -->
+                                <div class="flow-arrow"><span class="arrow-text">Text</span> →</div>
+
+                                <!-- Block 10: TRANSCRIPTION -->
+                                <div class="node-card node-cloud-group" id="node-transcription" data-node="transcription">
+                                    <div class="node-header">
+                                        <span class="node-icon">💬</span>
+                                        <span class="node-tag font-mono">SIMULATION OUTPUT</span>
+                                    </div>
+                                    <div class="node-title">TRANSCRIPTION</div>
+                                    <div class="node-sub">Decoded Voice Command</div>
+                                    <div class="node-status-text" id="status-transcription">Awaiting Output</div>
+                                    <div class="node-visual-box">
+                                        <div class="transcript-mini-display" id="mini-transcript">"..."</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Expanded Visualizer Stage Box -->
+                        <div class="visualizer-stage-footer">
+                            <div class="vis-column">
+                                <h4><span class="dot green"></span> Microphonic Time-Domain Signal (INMP441)</h4>
+                                <canvas id="main-waveform-canvas" width="480" height="90"></canvas>
+                            </div>
+                            <div class="vis-column">
+                                <h4><span class="dot cyan"></span> Spectrogram (512-pt FFT / Log-Mel Filters)</h4>
+                                <canvas id="main-spectrogram-canvas" width="480" height="90"></canvas>
+                            </div>
+                            <div class="vis-column">
+                                <h4><span class="dot magenta"></span> Simulated ASR Output Console</h4>
+                                <div class="terminal-box" id="sim-terminal-box">
+                                    <div class="terminal-badge">SIMULATED ASR OUTPUT</div>
+                                    <div class="terminal-text" id="terminal-output-text">
+                                        > System initialized in local listening mode.<br>
+                                        > Network websocket closed.<br>
+                                        > Waiting for wake word activation...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: System Status Dashboard & Architecture Specs -->
+                    <div class="sim-sidebar">
+                        <!-- Specs Card -->
+                        <div class="sidebar-card">
+                            <div class="card-header">
+                                <h3><span class="icon">📋</span> SYSTEM SPECIFICATIONS</h3>
+                            </div>
+                            <div class="specs-list">
+                                <div class="spec-row">
+                                    <span class="spec-label">DEVICE</span>
+                                    <span class="spec-val highlight-blue">ESP32-S3</span>
+                                </div>
+                                <div class="spec-row">
+                                    <span class="spec-label">MICROPHONE</span>
+                                    <span class="spec-val">INMP441 (I2S)</span>
+                                </div>
+                                <div class="spec-row">
+                                    <span class="spec-label">AUDIO FORMAT</span>
+                                    <span class="spec-val">16 kHz / 16-bit PCM</span>
+                                </div>
+                                <div class="spec-row">
+                                    <span class="spec-label">DSP ENGINE</span>
+                                    <span class="spec-val">512-POINT FFT</span>
+                                </div>
+                                <div class="spec-row">
+                                    <span class="spec-label">FEATURES</span>
+                                    <span class="spec-val">MFCC / LOG-MEL</span>
+                                </div>
+                                <div class="spec-row">
+                                    <span class="spec-label">MODEL</span>
+                                    <span class="spec-val highlight-magenta">INT8 DS-CNN</span>
+                                </div>
+                                <div class="spec-row">
+                                    <span class="spec-label">RUNTIME</span>
+                                    <span class="spec-val">TENSORFLOW LITE MICRO</span>
+                                </div>
+                                <div class="spec-row">
+                                    <span class="spec-label">TRANSPORT</span>
+                                    <span class="spec-val">WEBSOCKET</span>
+                                </div>
+                                <div class="spec-row">
+                                    <span class="spec-label">ASR ENGINE</span>
+                                    <span class="spec-val">REMOTE (CLOUD / SERVER)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Telemetry Monitor -->
+                        <div class="sidebar-card">
+                            <div class="card-header">
+                                <h3><span class="icon">📊</span> ARCHITECTURAL MONITOR</h3>
+                                <span class="tag-live">REAL-TIME STATE</span>
+                            </div>
+                            <div class="telemetry-box">
+                                <div class="telem-item">
+                                    <span class="telem-label">Local Processing State</span>
+                                    <span class="telem-status-badge status-active" id="telem-local-state">ACTIVE</span>
+                                </div>
+                                <div class="telem-item">
+                                    <span class="telem-label">Network Transmit State</span>
+                                    <span class="telem-status-badge status-off" id="telem-net-state">OFF (GATED)</span>
+                                </div>
+                                <div class="telem-item">
+                                    <span class="telem-label">Audio Buffer Status</span>
+                                    <div class="telem-progress-wrap">
+                                        <div class="telem-bar" id="telem-buffer-bar" style="width: 0%;"></div>
+                                    </div>
+                                    <span class="telem-val" id="telem-buffer-text">0 / 1.5s</span>
+                                </div>
+                                <div class="telem-item">
+                                    <span class="telem-label">Simulated Command</span>
+                                    <span class="telem-command font-mono" id="telem-command-text">"HEY ISRO"</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step Explainer Card -->
+                        <div class="sidebar-card info-card">
+                            <div class="card-header">
+                                <h3><span class="icon">💡</span> STAGE DETAILS</h3>
+                            </div>
+                            <div class="step-details-body" id="step-details-body">
+                                <div class="step-title" id="step-title">1. Local Listening (Idle)</div>
+                                <div class="step-desc" id="step-desc">
+                                    The ESP32-S3 captures audio via the INMP441 I2S digital microphone locally. Continuous audio is processed completely on-device. No network bandwidth is used until a valid wake word triggers the gateway.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- USER-CONTROLLED DEMO MODE SECTION -->
+        <section class="manual-demo-section" id="manual-demo-section">
+            <div class="container">
+                <div class="manual-card">
+                    <div class="manual-header">
+                        <div>
+                            <span class="badge-sih">JUDGE INTERACTIVE CONTROLS</span>
+                            <h2 class="section-title">Manual Step-by-Step Demonstration</h2>
+                            <p class="section-desc">
+                                Manually trigger each phase of the pipeline to evaluate stage-by-stage system behavior.
+                            </p>
+                        </div>
+                        <div class="manual-reset-wrap">
+                            <button class="btn btn-outline" id="manual-reset-btn">🔄 Reset Pipeline</button>
+                        </div>
+                    </div>
+
+                    <div class="manual-btn-grid">
+                        <button class="manual-step-btn active-step" id="btn-step-1">
+                            <span class="step-num">1</span>
+                            <span class="step-btn-title">START LISTENING</span>
+                            <span class="step-btn-desc">Init Local I2S & VAD</span>
+                        </button>
+                        
+                        <button class="manual-step-btn" id="btn-step-2">
+                            <span class="step-num">2</span>
+                            <span class="step-btn-title">SIMULATE SPEECH</span>
+                            <span class="step-btn-desc">INMP441 Audio Capture</span>
+                        </button>
+
+                        <button class="manual-step-btn" id="btn-step-3">
+                            <span class="step-num">3</span>
+                            <span class="step-btn-title">COMPUTE MFCC</span>
+                            <span class="step-btn-desc">FFT Spectrogram Features</span>
+                        </button>
+
+                        <button class="manual-step-btn" id="btn-step-4">
+                            <span class="step-num">4</span>
+                            <span class="step-btn-title">SIMULATE WAKE WORD</span>
+                            <span class="step-btn-desc">INT8 DS-CNN Inference</span>
+                        </button>
+
+                        <button class="manual-step-btn" id="btn-step-5">
+                            <span class="step-num">5</span>
+                            <span class="step-btn-title">START STREAM</span>
+                            <span class="step-btn-desc">Open WS & Stream Audio</span>
+                        </button>
+
+                        <button class="manual-step-btn" id="btn-step-6">
+                            <span class="step-num">6</span>
+                            <span class="step-btn-title">RUN ASR</span>
+                            <span class="step-btn-desc">Remote Transcription</span>
+                        </button>
+                    </div>
+
+                    <!-- Interactive Command Customizer -->
+                    <div class="manual-customizer">
+                        <label for="custom-wake-command">Simulated Wake Command Prompt:</label>
+                        <div class="input-group">
+                            <select id="custom-wake-command" class="form-select">
+                                <option value="Voice command received">"Voice command received"</option>
+                                <option value="Initiate satellite orbital check">"Initiate satellite orbital check"</option>
+                                <option value="Show telemetry dashboard">"Show telemetry dashboard"</option>
+                                <option value="Open main payload communication">"Open main payload communication"</option>
+                            </select>
+                            <button class="btn btn-secondary" id="apply-command-btn">Set Command</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDGE VS CLOUD VISUALIZATION SECTION -->
+        <section class="edge-vs-cloud-section" id="edge-vs-cloud">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-kicker">ARCHITECTURAL PARADIGM</span>
+                    <h2 class="section-title">Why Edge-First?</h2>
+                    <p class="section-desc">
+                        Comparing continuous raw audio cloud streaming vs. local edge keyword spotting with selective triggered audio streaming.
+                    </p>
+                </div>
+
+                <div class="comparison-grid">
+                    <!-- Traditional Card -->
+                    <div class="comp-card traditional-card">
+                        <div class="comp-card-header">
+                            <span class="comp-badge bad">TRADITIONAL APPROACH</span>
+                            <h3>Continuous Cloud Streaming</h3>
+                            <p>Streams 100% of raw audio 24/7 over network to cloud server.</p>
+                        </div>
+
+                        <div class="comp-diagram">
+                            <div class="comp-node">🎙️ INMP441 Mic</div>
+                            <div class="comp-flow-arrow red-flow">
+                                <span>Continuous Raw Audio (24/7)</span>
+                                <div class="packet-stream-anim continuous-stream">
+                                    <span class="p-dot"></span><span class="p-dot"></span><span class="p-dot"></span><span class="p-dot"></span>
+                                </div>
+                            </div>
+                            <div class="comp-node net-node">🌐 Network (100% Duty Cycle)</div>
+                            <div class="comp-flow-arrow red-flow"><span>High Bandwidth & Power</span> →</div>
+                            <div class="comp-node cloud-node">☁️ Remote Cloud ASR</div>
+                        </div>
+
+                        <ul class="comp-list negative-list">
+                            <li>❌ High network bandwidth consumption</li>
+                            <li>❌ Constant power drain on edge nodes</li>
+                            <li>❌ Privacy concerns (continuous ambient audio streaming)</li>
+                            <li>❌ Network outage breaks wake activation</li>
+                        </ul>
+                    </div>
+
+                    <!-- Our Approach Card -->
+                    <div class="comp-card our-card">
+                        <div class="comp-card-header">
+                            <span class="comp-badge good">OUR PROPOSED APPROACH</span>
+                            <h3>Local Edge Detection + Selective Stream</h3>
+                            <p>Processes speech on-device; network connects ONLY after local wake detection.</p>
+                        </div>
+
+                        <div class="comp-diagram">
+                            <div class="comp-node">🎙️ INMP441 Mic</div>
+                            <div class="comp-flow-arrow green-flow"><span>Local I2S PCM</span> →</div>
+                            <div class="comp-node edge-node">🔲 ESP32-S3 (INT8 DS-CNN)</div>
+                            <div class="comp-flow-arrow green-flow flex-col">
+                                <span class="badge-trigger">Gated Trigger Connection</span>
+                                <span class="sub-text">Active ONLY after Wake Event</span>
+                            </div>
+                            <div class="comp-node net-node green-net">🔌 WebSocket Remote ASR</div>
+                        </div>
+
+                        <ul class="comp-list positive-list">
+                            <li>✅ Low Latency edge keyword spotting</li>
+                            <li>✅ Minimal network bandwidth (0 bytes transferred during standby)</li>
+                            <li>✅ Enhanced privacy (audio remains on-device until wake word)</li>
+                            <li>✅ High efficiency for edge battery & resource-constrained devices</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Visual Motto Banner -->
+                <div class="motto-banner">
+                    <div class="motto-item">
+                        <span class="motto-num">01</span>
+                        <span class="motto-title">LISTEN LOCALLY</span>
+                        <span class="motto-desc">Continuous I2S mic sampling</span>
+                    </div>
+                    <div class="motto-sep">→</div>
+                    <div class="motto-item">
+                        <span class="motto-num">02</span>
+                        <span class="motto-title">DETECT LOCALLY</span>
+                        <span class="motto-desc">INT8 DS-CNN keyword classifier</span>
+                    </div>
+                    <div class="motto-sep">→</div>
+                    <div class="motto-item">
+                        <span class="motto-num">03</span>
+                        <span class="motto-title">TRIGGER SELECTIVELY</span>
+                        <span class="motto-desc">Hardware/Software gateway pulse</span>
+                    </div>
+                    <div class="motto-sep">→</div>
+                    <div class="motto-item">
+                        <span class="motto-num">04</span>
+                        <span class="motto-title">STREAM AFTER WAKE</span>
+                        <span class="motto-desc">WebSocket post-wake audio transmit</span>
+                    </div>
+                    <div class="motto-sep">→</div>
+                    <div class="motto-item">
+                        <span class="motto-num">05</span>
+                        <span class="motto-title">RECOGNIZE REMOTELY</span>
+                        <span class="motto-desc">Full sentence ASR transcription</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DETAILED SYSTEM ARCHITECTURE SECTION -->
+        <section class="architecture-section" id="architecture">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">TECHNICAL COMPONENT EXPLORER</span>
+                    <h2 class="section-title">System Architecture Blocks</h2>
+                    <p class="section-desc">
+                        Click on any architecture module below to inspect its detailed engineering specification and intended design role.
+                    </p>
+                </div>
+
+                <div class="arch-interactive-grid">
+                    <div class="arch-block" data-arch="inmp441">
+                        <div class="block-icon">🎙️</div>
+                        <div class="block-title">INMP441</div>
+                        <div class="block-subtitle">Digital Microphone</div>
+                        <p>I2S MEMS omnidirectional microphone delivering 16 kHz 16-bit PCM audio.</p>
+                        <span class="clickable-badge">Click for Specs 🔍</span>
+                    </div>
+
+                    <div class="arch-block" data-arch="esp32s3">
+                        <div class="block-icon">🔲</div>
+                        <div class="block-title">ESP32-S3</div>
+                        <div class="block-subtitle">Edge Processing</div>
+                        <p>Xtensa LX7 dual-core MCU with vector instructions for DSP and ML acceleration.</p>
+                        <span class="clickable-badge">Click for Specs 🔍</span>
+                    </div>
+
+                    <div class="arch-block" data-arch="vad">
+                        <div class="block-icon">📈</div>
+                        <div class="block-title">VAD</div>
+                        <div class="block-subtitle">Voice Activity Detection</div>
+                        <p>Low-complexity energy & spectral entropy thresholding to isolate speech frames.</p>
+                        <span class="clickable-badge">Click for Specs 🔍</span>
+                    </div>
+
+                    <div class="arch-block" data-arch="mfcc">
+                        <div class="block-icon">📊</div>
+                        <div class="block-title">MFCC / Log-Mel</div>
+                        <div class="block-subtitle">Feature Extraction</div>
+                        <p>512-point Hanning window FFT transformed into log-mel filterbank coefficients.</p>
+                        <span class="clickable-badge">Click for Specs 🔍</span>
+                    </div>
+
+                    <div class="arch-block" data-arch="dscnn">
+                        <div class="block-icon">🧠</div>
+                        <div class="block-title">INT8 DS-CNN</div>
+                        <div class="block-subtitle">Keyword Spotting</div>
+                        <p>Quantized Depthwise Separable CNN executing under TensorFlow Lite Micro.</p>
+                        <span class="clickable-badge">Click for Specs 🔍</span>
+                    </div>
+
+                    <div class="arch-block" data-arch="wakeword">
+                        <div class="block-icon">⚡</div>
+                        <div class="block-title">Wake Word Decision</div>
+                        <div class="block-subtitle">Threshold Evaluator</div>
+                        <p>Temporal smoothing & posterior probability thresholding for reliable activation.</p>
+                        <span class="clickable-badge">Click for Specs 🔍</span>
+                    </div>
+
+                    <div class="arch-block" data-arch="triggeredaudio">
+                        <div class="block-icon">📦</div>
+                        <div class="block-title">Triggered Audio</div>
+                        <div class="block-subtitle">Ring Buffer Manager</div>
+                        <p>Maintains pre-roll audio frames to ensure no initial phonemes are clipped during transmit.</p>
+                        <span class="clickable-badge">Click for Specs 🔍</span>
+                    </div>
+
+                    <div class="arch-block" data-arch="websocket">
+                        <div class="block-icon">🔌</div>
+                        <div class="block-title">WebSocket</div>
+                        <div class="block-subtitle">Transport Layer</div>
+                        <p>Low-overhead TCP streaming socket opened immediately upon wake-word trigger.</p>
+                        <span class="clickable-badge">Click for Specs 🔍</span>
+                    </div>
+
+                    <div class="arch-block" data-arch="remoteasr">
+                        <div class="block-icon">☁️</div>
+                        <div class="block-title">Remote ASR</div>
+                        <div class="block-subtitle">Cloud Transcription</div>
+                        <p>Server-side automatic speech recognition decoding the complete streamed voice command.</p>
+                        <span class="clickable-badge">Click for Specs 🔍</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECHNICAL PIPELINE SECTION ("SIGNAL -> INTELLIGENCE") -->
+        <section class="pipeline-section" id="pipeline-breakdown">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">SIGNAL PROCESSING STAGES</span>
+                    <h2 class="section-title">Signal → Intelligence</h2>
+                    <p class="section-desc">
+                        Transformation from continuous pressure waves into high-level semantic transcription.
+                    </p>
+                </div>
+
+                <div class="pipeline-stepper">
+                    <div class="step-box">
+                        <div class="step-num-badge">01</div>
+                        <h4>RAW AUDIO</h4>
+                        <p>Acoustic wave sampled via INMP441 MEMS element.</p>
+                        <code class="code-snippet">16 kHz PCM / 16-bit</code>
+                    </div>
+
+                    <div class="step-connector">→</div>
+
+                    <div class="step-box">
+                        <div class="step-num-badge">02</div>
+                        <h4>I2S DMA</h4>
+                        <p>Direct Memory Access transfers PCM buffers directly to ESP32 SRAM.</p>
+                        <code class="code-snippet">Zero-CPU DMA Ring</code>
+                    </div>
+
+                    <div class="step-connector">→</div>
+
+                    <div class="step-box">
+                        <div class="step-num-badge">03</div>
+                        <h4>VAD GATE</h4>
+                        <p>Rejects silence & stationary background noise frames.</p>
+                        <code class="code-snippet">Energy Thresholding</code>
+                    </div>
+
+                    <div class="step-connector">→</div>
+
+                    <div class="step-box">
+                        <div class="step-num-badge">04</div>
+                        <h4>512-PT FFT</h4>
+                        <p>Windowing & Fast Fourier Transform converts time signal to frequency spectrum.</p>
+                        <code class="code-snippet">Hanning + Radix-4</code>
+                    </div>
+
+                    <div class="step-connector">→</div>
+
+                    <div class="step-box">
+                        <div class="step-num-badge">05</div>
+                        <h4>MEL / MFCC</h4>
+                        <p>Logarithmic Mel-scale filterbank matrices generated every 20ms frame.</p>
+                        <code class="code-snippet">40 Mel Bins / 10 MFCCs</code>
+                    </div>
+
+                    <div class="step-connector">→</div>
+
+                    <div class="step-box">
+                        <div class="step-num-badge">06</div>
+                        <h4>INT8 DS-CNN</h4>
+                        <p>Depthwise separable convolutions classify spatial-temporal feature map.</p>
+                        <code class="code-snippet">TFLite Micro INT8</code>
+                    </div>
+
+                    <div class="step-connector">→</div>
+
+                    <div class="step-box">
+                        <div class="step-num-badge">07</div>
+                        <h4>WAKE DECISION</h4>
+                        <p>Confidence score > threshold opens network gate & streams audio payload.</p>
+                        <code class="code-snippet">WebSocket Active</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Component Technical Detail -->
+    <div class="modal-overlay" id="arch-modal" aria-hidden="true">
+        <div class="modal-card">
+            <button class="modal-close" id="modal-close-btn">&times;</button>
+            <div class="modal-header">
+                <span class="modal-icon" id="modal-icon">⚙️</span>
+                <div>
+                    <h3 class="modal-title" id="modal-title">Component Title</h3>
+                    <span class="modal-tag font-mono" id="modal-tag">ARCHITECTURE MODULE</span>
+                </div>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <p>Component detailed explanation...</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modal-ok-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer & Project Resources Section -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <span class="badge-sih">SIH26172</span>
+                    <h3>HEY ISRO Edge Voice Activator</h3>
+                    <p>Low Latency and Efficient Voice Activator for Edge Devices • Team: The Engineers</p>
+                </div>
+
+                <div class="footer-links-group">
+                    <h4>PROJECT RESOURCES</h4>
+                    <div class="footer-buttons">
+                        <a href="javascript:void(0)" class="btn btn-outline btn-sm proj-link" data-link-key="github">
+                            🐙 GitHub Repository
+                        </a>
+                        <a href="javascript:void(0)" class="btn btn-outline btn-sm proj-link" data-link-key="report">
+                            📄 Technical Report
+                        </a>
+                        <a href="javascript:void(0)" class="btn btn-outline btn-sm proj-link" data-link-key="demo">
+                            🎥 Demo Video
+                        </a>
+                        <a href="javascript:void(0)" class="btn btn-outline btn-sm proj-link" data-link-key="research">
+                            🔬 Research Paper
+                        </a>
+                        <a href="javascript:void(0)" class="btn btn-outline btn-sm proj-link" data-link-key="sih">
+                            🇮🇳 SIH Problem Statement
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Team The Engineers — Smart India Hackathon 2026 (SIH26172). Interactive Technical Prototype Simulation.</p>
+                <p class="sub-text">Designed for GitHub Pages static hosting. Pure Vanilla HTML5 / CSS3 / JavaScript.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Script File -->
+    <script src="script.js"></script>
+</body>
+</html>
