@@ -3,7 +3,7 @@
 **SIH Problem Statement:** SIH26172  
 **Project:** Low Latency and Efficient Voice Activator for Edge Devices  
 **Team Name:** The Engineers  
-**Presentation Link Target:** `INTERACTIVE PROTOTYPE / SIMULATION`
+**Presentation Link Target:** `INTERACTIVE SIMULATION`
 
 ---
 
